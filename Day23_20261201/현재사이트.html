@@ -1,0 +1,70 @@
+<!-- 단축키
+    기본구조를 만들 수 있다.
+    ! 엔터 -> 기본구조 생성해줌 
+-->
+
+<!DOCTYPE html>
+<html lang="ko">
+    <!-- 언어 한국 = ko -->
+<head>
+    <!-- 글자 깨지지않게 인코딩 = UTF -->
+    <meta charset="UTF-8">
+
+    <!-- 뷰포트 웹화면이 짤리지않고 다 보이게
+        들어온 화면 기기 너비를 자동으로 맞춰줌
+        화면 (크기설정) 자동으로 해준다(반응형) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- 검색결과 페이지설명 문구 -->
+    <meta name="description" content="HTML 처음 배움">
+
+    <title>Document</title>
+</head>
+<body>
+    <!-- 이 태그가 어떤 역할을 하지? -->
+    <h1>HTML 태그들</h1>
+    <h2>이미지 태그</h2>
+    <p>이미지나 간단한 gif img 태그를 이용해서 화면에 보임</p>
+
+    <a href="https://www.youtube.com/">
+    <img src="https://mblogthumb-phinf.pstatic.net/20130126_73/gatesceo_1359130882555gb8nH_JPEG/%C7%EF%B7%CE_%C5%B0%C6%BC.jpg?type=w420" alt="">
+    </a>
+
+
+    <br><br><br><br>
+    <h2>다른 페이지로 이동하는 태그</h2>
+    <p>인터넷을 사용할 때 규칙 - 문서를 주고받는 규칙(http)</p>
+    <a href="https://www.naver.com">네이버로가기</a>
+    <a href="https://www.google.co.kr/">구글로바로가기</a>
+    
+    <!-- a태그로 페이지 이동할 때 내정보가 보일 수 있다 
+        target= "_blank" 새창 열기 
+        noopener : 새창을 열었을 떄 원래페이지를 조작못하게 설정
+        noreferrer : 개인정보 (어디에서 왔는지 출처정보를 숨김)
+    -->
+    <a href="https://github.com"
+       target="_blank"
+       rel="noopener noreferrer">GitHub</a>
+
+    <br>
+    <a href="연습.html">같은 폴더 안에 페이지로 이동</a>
+    <!-- ctrl + space :자동완성기능 -->
+
+    <!-- a태그를 이용해서 pages 안에 연습2.html 페이지 이동 -->
+    <a href="pages/연습2.html">같은 폴더 안에 페이지(연습2)로 이동</a>
+
+
+
+
+    <br><br><br><br>
+    <h2>강조하는 태그들</h2>
+    <P>제출 마감은 <strong>금요일 6시까지</strong> 입니다.</P>
+    <p><mark>신규</mark> 기능이 추가 되었습니다!</p>
+
+    <p>css 디자인으로 수정도 가능하다!</p>
+
+
+
+</body>
+</html>
+

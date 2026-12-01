@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="다양한 상품과 특별 할인 혜택을 만나보세요.">
+  <title>쇼핑몰 메인 페이지</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      width: 100%;
+      padding: 24px;
+      background-color: #fff;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .event-banner {
+      width: 100%;
+      margin-bottom: 24px;
+    }
+
+    .event-banner img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .product-grid img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 10 / 7;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    @media (max-width: 768px) {
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+
+    <!-- 할인 이벤트 배너 -->
+    <section class="event-banner">
+      <img
+        src="https://picsum.photos/id/237/1000/700"
+        alt="쇼핑몰 할인 이벤트 배너"
+        width="1000"
+        height="700"
+        fetchpriority="high"
+        decoding="async"
+      >
+    </section>
+
+    <!-- 상품 이미지 14개 -->
+    <section class="product-grid">
+
+      <img src="https://picsum.photos/id/10/1000/700"
+           alt="상품 이미지 1" width="1000" height="700" loading="lazy" decoding="async">
+
+      <img src="https://picsum.photos/id/11/1000/700"
+           alt="상품 이미지 2" width="1000" height="700" loading="lazy" decoding="async">
+
+      <img src="https://picsum.photos/id/12/1000/700"
+           alt="상품 이미지 3" width="1000" height="700" loading="lazy" decoding="async">
+
+      <img src="https://picsum.photos/id/13/1000/700"
+           alt="상품 이미지 4" width="1000" height="700" loading="lazy" decoding="async">
+
+      <img src="https://picsum.photos/id/14/1000/700"
+           alt="상품 이미지 5" width="1000" height="700" loading="lazy" decoding="async">
+
+      <img src="https://picsum.photos/id/15/1000/700"
+           alt="상품 이미지 6" width="1000" height="700" loading="lazy" decoding="async">
+
+      <img src="https://picsum.photos/id/16/1000/700"
+           alt="상품 이미지 7" width="1000" height="700" loading="lazy" decoding="async">
+
+      <img src="https://picsum.photos/id/17/1000/700"
+           alt="상품 이미지 8" width="1000" height="700" loading="lazy" decoding="async">
+
+      <img src="https://picsum.photos/id/18/1000/700"
+           alt="상품 이미지 9" width="1000" height="700" loading="lazy" decoding="async">
+
+      <img src="https://picsum.photos/id/19/1000/700"
+           alt="상품 이미지 10" width="1000" height="700" loading="lazy" decoding="async">
+
+      <img src="https://picsum.photos/id/20/1000/700"
+           alt="상품 이미지 11" width="1000" height="700" loading="lazy" decoding="async">
+
+      <img src="https://picsum.photos/id/21/1000/700"
+           alt="상품 이미지 12" width="1000" height="700" loading="lazy" decoding="async">
+
+      <img src="https://picsum.photos/id/22/1000/700"
+           alt="상품 이미지 13" width="1000" height="700" loading="lazy" decoding="async">
+
+      <img src="https://picsum.photos/id/23/1000/700"
+           alt="상품 이미지 14" width="1000" height="700" loading="lazy" decoding="async">
+
+    </section>
+  </main>
+</body>
+</html>
+<!-- 
+AI를 활용한 검증
+
+src : 이미지 주소
+alt : 이미지에 대한 설명(상품명 명확하지 않음 수정)
+width, height : 설정확인
+loding : 적절하게 들어갔는지 확인
+    - 이미지에 가까워지면 (스크롤)
+decoding : 스크롤 버벅임 막기위한 설정
+fetchpriority= "high" -> loading="lazy" 속성설정
+
+실무 팁: 첫 번째 배너에는 fetchpriority="high"를 적용해 우선 로딩하고, 
+상품 이미지에는 loading="lazy"를 적용해 초기 페이지 로딩 부담을 줄임
+-->
