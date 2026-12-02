@@ -6,7 +6,7 @@
     <title>Document</title>
 </head>
 <body>
-    <h1>🏥 코딩병원</h1>
+    <h1 id="처음">🏥 코딩병원</h1>
     <p>우리 동네 가정의학 전문 병원</p>
     <p>📢공지: <mark>12월 25일(금) 성탄절 휴진</mark>합니다.</p>
     <img src="https://search.pstatic.net/common/?src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20220830_144%2F1661785541439O02ks_JPEG%2FD97987B2-3587-483E-81E8-E33897A4D36E.jpeg&type=sc960_832" 
@@ -35,6 +35,108 @@
     <span>소아과 전문의 * 예방접종, 영유아 검진</span>
     <br>
     <h3>박에이치 과장</h3>
-    <img src="" alt="">
+    <img src="https://www.dailymedi.com/data/news_cont/2401/d20240101_1029909622_iP7SLBRc_9b51788c15bc6b5bc03098367a4120913b2975b8.PNG" 
+         alt="소아과전문의 이파이 부원장 사진" width="270" height="300" loading="lazy" decoding="async">
+    <span>정형외과 전문의 * 허리, 무릎, 관절</span>
+    <br>
+    <hr>
+    <h2>🗒️ 예약 방법</h2>
+    <ol>
+        <li>환자 정보를 입력한다</li>
+        <li>진료과와 날짜, 시간을 고른다</li>
+        <li>증상을 체크하고 자세히 적는다</li>
+        <li>동의 항목을 체크하고 예약하기를 누른다</li>
+        <li>문자로 예약 확정 안내를 받는다</li>
+    </ol>
+    <br>
+    <hr>
+    <h2>📝 온라인 예약</h2>
+    <p>* 표시는 필수 입력입니다.</p>
+    <h3>1. 환자 정보</h3>
+    <span>이름*</span><input type="text" placeholder="이름" minlength="3" maxlength="20">
+    <br> <br>
+    <span>생년월일*</span><input type="date">
+    <p>성별*</p>
+    <input type="radio" name="성별">남
+    <input type="radio" name="성별">여
+    <br> <br>
+    <span>연락처*</span><input type="tel" 
+    pattern="01[0-9]-?[0-9]{3,4}-?[0-9]{4}"
+    placeholder="010-1234-1234">
+    <br> <br>
+    <span>이메일</span><input type="email" placeholder="test@gmail.com">
+    <h3>2. 진료 정보</h3>
+    <p>진료 구분*</p>
+    <input type="radio" name="진료">초진(처음 방문)
+    <input type="radio" name="진료">재진 (방문한 적 있음)
+    <br> <br>
+    <span>진료과* </span><select>
+        <option>진료과 선택</option>
+        <option>내과</option>
+    </select> 
+    <br> <br>
+    <span>담당 의사* </span><select>
+        <option>지정 안 함</option>
+        <option>의사</option>
+    </select> 
+    <br> <br>
+    <span>예약 날짜* </span><input type="date"min="2026-12-02" max="2027-01-01">
+    <br> <br>
+    <span>예약 시간* </span><input type="time" min="09:00" max="20:00">
+    <h3>3. 증상</h3>
+    <p>해당하는 증상을 모두 고르세요</p>
+    <ul>
+        <li><input type="checkbox">발열</li>
+        <li><input type="checkbox">기침</li>
+        <li><input type="checkbox">두통</li>
+        <li><input type="checkbox">복통</li>
+        <li><input type="checkbox">관절 통증</li>
+        <li><input type="checkbox">기타</li>
+    </ul>
+    <p>통증 정도</p>
+    <span>0 (안 아픔)</span><input type="range" min="0" max="100" step="10" value="0"><span>10 (매우 아픔)</span>
+    <br> <br>
+    <span>증상 시작일</span><input type="date"min="2026-12-02" max="2027-01-01">
+    <br><br>
+    <p>상세 증상* </p>
+    <textarea rows="5"
+                minlength="10"
+                maxlength="500" placeholder="언제부터, 어디가, 어떻게 아픈지 적어주세요.(10자 이상)"
+                ></textarea>
+    <br><br>
+    <span>복용 중인 약 </span><textarea rows="1"
+                minlength="10"
+                maxlength="500"
+                placeholder="없으면 비워두세요"
+                ></textarea>
+    <br><br>
+    <span>이전 진료 기록 첨부</span><input type="file">
+    <h3>4. 알림 및 동의</h3>
+    <p>예약 알림 받을 방법</p>
+    <ul>
+        <li><input type="checkbox">문자</li>
+        <li><input type="checkbox">이메일</li>
+    </ul>    
+    <br>
+    <input type="checkbox">[필수] 개인정보 수집 및 이용에 동의합니다
+    <br>
+    <input type="checkbox">[선택] 건강검진 이벤트 안내를 받겠습니다
+    <br>
+    <input type="button" value="예약하기">
+    <br>
+    <hr>
+    <h2>📍 오시는 길</h2>
+    <ul>
+        <li>주소: 서울시 강남구 테헤란로 123 코딩빌딩 3층</li>
+        <li>전화: 02-1234-5678</li>
+        <li>이메일: help@codinghospital.com</li>
+        <li><a href="https://map.naver.com/p//">네이버 지도에서 보기</a></li>
+    </ul>
+    <br>
+    <a href="#처음">⬆️ 맨 위로 </a>
+    <br>
+    <p>ⓒ 2026 코딩병원</p>
+
+
 </body>
 </html>
