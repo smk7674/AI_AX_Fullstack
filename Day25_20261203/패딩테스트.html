@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8"> <!-- 한글이 깨지지 않도록 문자 인코딩을 UTF-8로 설정합니다 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>코딩시네마 - 현재 상영작</title> <!-- 브라우저 탭에 표시될 페이지 제목입니다 -->
+  <style>
+    body { /* 페이지 전체 기본 스타일을 지정합니다 */
+      background-color: #f4f2ee; /* 바탕색을 따뜻한 연회색(#f4f2ee)으로 설정합니다 */
+    }
+
+    .header { /* 상단 헤더 영역 스타일입니다 */
+      background-color: #262637; /* 헤더 바탕색을 어두운 남색(#262637)으로 지정합니다 */
+      color: white; /* 헤더 안 글자색을 흰색으로 설정합니다 */
+    }
+
+    .event { /* 이벤트 공지 문단 스타일입니다 */
+      background-color: #fbefd0; /* 공지 바탕색을 연한 크림색(#fbefd0)으로 지정합니다 */
+      color: #5a4520; /* 공지 글자색을 진한 갈색(#5a4520)으로 지정합니다 */
+    }
+
+    .movie-card { /* 영화 카드 상자 스타일입니다 */
+      background-color: white; /* 카드 바탕색을 흰색으로 지정합니다 */
+      border: 1px solid #d6d6d6; /* 카드 외곽에 1px 두께의 연회색 테두리를 그립니다 */
+    }
+
+    .movie-card .poster { /* 카드 안 포스터 자리 문단 스타일입니다 */
+      color: gray; /* 포스터 글자색을 회색으로 설정합니다 */
+    }
+
+    .movie-card h3 { /* 카드 안 영화 제목 스타일입니다 */
+      color: #222; /* 제목 글자색을 진한 먹색(#222)으로 지정합니다 */
+    }
+
+    .movie-card .score { /* 카드 안 평점 문단 스타일입니다 */
+      color: #5b4a8a; /* 평점 글자색을 보라빛(#5b4a8a)으로 지정합니다 */
+    }
+
+    .age { /* 관람가 표시 배지 스타일입니다 */
+      background-color: #fbefd0; /* 관람가 배경색을 연한 크림색(#fbefd0)으로 지정합니다 */
+      color: #5a4520; /* 관람가 글자색을 진한 갈색(#5a4520)으로 지정합니다 */
+      font-weight: bold; /* 글자를 굵게 표시합니다 */
+      font-size: 16px; /* 글자 크기를 16px로 설정합니다 */
+    }
+    .movie-card{
+            padding: 20px;
+            border: 2px solid red;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 페이지 전체 내용을 감싸는 가장 바깥쪽 상자입니다 -->
+  <div class="page">
+
+    <!-- 사이트 제목이 들어가는 상단 영역입니다 -->
+    <div class="header">
+      <!-- 페이지에서 가장 중요한 대제목(사이트 이름)입니다 -->
+      <h1>코딩시네마</h1>
+    </div>
+
+    <!-- 이벤트 공지 문구를 나타내는 문단입니다 -->
+    <p class="event">12월 24일 심야 상영 추가</p>
+
+    <!-- '현재 상영작' 제목과 영화 카드 목록을 하나로 묶어주는 구역입니다 -->
+    <div class="section">
+      <!-- 구역의 제목(중제목)입니다 -->
+      <h2>현재 상영작</h2>
+
+      <!-- 첫 번째 영화 정보를 담는 카드 상자입니다 -->
+      <div class="movie-card">
+        <!-- 포스터 이미지 대신 들어갈 자리 표시 문단입니다 -->
+        <p class="poster">[포스터]</p>
+        <!-- 영화 제목(소제목)이며, 옆에 관람가 정보를 나란히 붙이기 위해 span을 안에 넣었습니다 -->
+        <h3>코딩 어벤져스 <span class="age">12세</span></h3>
+        <!-- 영화의 장르와 상영 시간을 나타내는 문단입니다 -->
+        <p class="genre">액션 128분</p>
+        <!-- 영화의 평점을 나타내는 문단입니다 -->
+        <p class="score">9.2</p>
+      </div>
+
+      <!-- 두 번째 영화 정보를 담는 카드 상자입니다 -->
+      <div class="movie-card">
+        <!-- 포스터 이미지 대신 들어갈 자리 표시 문단입니다 -->
+        <p class="poster">[포스터]</p>
+        <!-- 영화 제목과 관람가 정보입니다 -->
+        <h3>파이썬의 숲 <span class="age">전체</span></h3>
+        <!-- 영화의 장르와 상영 시간입니다 -->
+        <p class="genre">판타지 100분</p>
+        <!-- 영화의 평점입니다 -->
+        <p class="score">9.0</p>
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+</html>
+
+
+[프롬프트]
+영화관 "현재상영작" 페이지의 HTML구조만 만들어줘
+[내용]
+- 사이트 이름:코딩시네마
+- 이벤트 공지: 12월24일 심야 상영 추가
+- 섹션 제목: 현재 상영작
+- 영화1: 코딩 어벤져스/ 관람가 12세/ 액션 128분/ 평점 9.2
+- 영화2: 파이썬의 숲/ 관람가 전체/ 판타지 100분/ 평점 9.0
+[구조]
+- body 안의 전체 내용을 div class=“page”로 감싸기
+- 사이트 이름은 h1, 이것을 div class=“header”로 감싸기
+- 이벤트 공지는 p class=“event”
+- 섹션 제목 h2와 영화 카드들을 div class=“section”으로 감싸기
+- 영화 하나를 div class=“movie-card”로 묶기
+- 카드 안 순서 :
+a. 포스터 자리 : p class=“poster”에 글자로 [포스터]
+b. 영화 제목 : h3
+c. 관람가 : h3 안에 제목 옆으로 span class=“age”
+d. 장르와 상영 시간 : p class=“genre”
+e. 평점 : p class=“score”
+[쓰지말것]
+CSS, js,id, img태그, style태그 쓰지마
+[설명]
+- 각 부분에 (초보자용)한국어 주석 설명 달아줘
+-블록과 인라인 태그를 구분해서 표에 표시
+
+
+[검증]
+1. style태그,style="" 하나도 없나?
+2. .page가 1개이고 모든 내용을 감싸고 있나?
+3. .header안에 h1 있나?
+4. .section 안에 h2,카드 2개 있나?
+5. 관람가 span이 h3 안 , 제목 옆에 있나?
+6. 여는 div 와 닫는 div태그의 개수가 같니?
+7. AI표에는  span만 인라인,나머지는 블록으로 맞게
+   구분했나?
+
+[css 프롬프트] 
+

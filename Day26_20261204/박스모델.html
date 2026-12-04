@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        /* 브라우저 마다 똑같은 규칙 초기화 */
+        *{
+            margin: 0;
+            padding: 0;
+
+            /* 브라우저마다 패딩과 마진을 계산하는 방법
+                너비를 계산할 때 너비 안에서 패딩과 마진 
+                계산해서 최종너비 줘라
+            */
+            box-sizing: border-box;
+        }
+        .box{
+
+            display: inline-block;
+
+            width: 200px;
+            height: 200px;
+
+            padding: 20px;
+            /* margin: 20px; */
+
+            /* 테스트용 테두리를 두른다 */
+            border: 1px solid red;
+        }
+        .pink{
+            background-color: pink;
+        }
+        .blue{
+            background-color: blue;
+        }
+    </style>
+</head>
+<body>
+    <h1>박스모델</h1>
+    
+    <div class="box pink"></div>
+    
+    <div class="box blue"></div>
+
+    <hr>
+    <br><br><br><br><br>
+
+    <p>태그를 놓을 때 구조만 잡기 위해서 블록, 인라인</p>
+
+    <span>예전 공간 &nbsp;&nbsp;띄우기</span> <br> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcStOAOgzCo3eTYSM-LRCodstlnWnrmlenB61F9IWeT_Z2lvdEQpN2rj7Uc&s=10" alt="사진">
+
+    <h3>위에 처럼 공간을 임의적으로 띄우면 생기는 문제?</h3>
+    <p>브라우저마다 규칙이 달라서 화면이 어긋남</p>
+    <p>브라우저마다 여백을 계산하는 방법 다르다</p>
+
+    <h3>모든태그는 4겹의 상자가 있다</h3>
+    <p>안쪽 여백, 바깥쪽 여백 4배수 단위로 설정</p>
+
+
+</body>
+</html>
