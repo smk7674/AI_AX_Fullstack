@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>채팅 목록</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, "Malgun Gothic", sans-serif;
+      background-color: #fff;
+      padding: 10px;
+    }
+
+    /* 채팅 목록 전체 */
+    .chat-container {
+      width: 455px;
+      border: 1px solid #d1d1d1;
+      border-radius: 12px;
+      padding: 10px 16px;
+    }
+
+    /* 채팅 항목 */
+    .chat-item {
+      display: flex;
+      align-items: center;
+      height: 60px;
+      gap: 10px;
+    }
+
+    /* 프로필 이미지 */
+    .profile {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background-color: #cbd8e1;
+      flex-shrink: 0;
+    }
+
+    /* 채팅 내용 */
+    .chat-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .chat-name {
+      font-size: 14px;
+      font-weight: bold;
+      color: #222;
+      margin-bottom: 5px;
+    }
+
+    .chat-message {
+      font-size: 13px;
+      color: #666;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* 시간 및 안 읽은 메시지 */
+    .chat-info {
+      height: 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .chat-time {
+      font-size: 11px;
+      color: #999;
+    }
+
+    .unread {
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 20px;
+      background-color: #ed4949;
+      color: white;
+      font-size: 11px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="chat-container">
+
+    <!-- 첫 번째 채팅 -->
+    <div class="chat-item">
+      <div class="profile"></div>
+
+      <div class="chat-content">
+        <div class="chat-name">김코딩</div>
+        <div class="chat-message">오늘 저녁 뭐 먹어?</div>
+      </div>
+
+      <div class="chat-info">
+        <span class="chat-time">오후 3:12</span>
+        <span class="unread">2</span>
+      </div>
+    </div>
+
+    <!-- 두 번째 채팅 -->
+    <div class="chat-item">
+      <div class="profile"></div>
+
+      <div class="chat-content">
+        <div class="chat-name">파이썬 스터디</div>
+        <div class="chat-message">내일 9시에 줌으로 만나요</div>
+      </div>
+
+      <div class="chat-info">
+        <span class="chat-time">오후 1:05</span>
+        <span class="unread">15</span>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

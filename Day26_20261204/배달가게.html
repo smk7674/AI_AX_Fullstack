@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>배달앱 가게 목록</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, "Malgun Gothic", sans-serif;
+      background-color: white;
+      padding: 10px;
+    }
+
+    /* 전체 목록 */
+    .store-container {
+      width: 455px;
+      border: 1px solid #ccc;
+      border-radius: 12px;
+      padding: 10px 16px;
+    }
+
+    /* 가게 하나의 영역 */
+    .store-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      height: 96px;
+      padding: 10px 0;
+    }
+
+    /* 가게 이미지 */
+    .store-image {
+      width: 80px;
+      height: 80px;
+      background-color: #e9ddc8;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    /* 가게 정보 */
+    .store-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    /* 가게 이름과 할인 배지 */
+    .store-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 5px;
+    }
+
+    .store-name {
+      font-size: 16px;
+      font-weight: bold;
+      color: #222;
+    }
+
+    /* 할인 및 배달 배지 */
+    .badge {
+      background-color: #36b9b1;
+      color: white;
+      font-size: 10px;
+      font-weight: bold;
+      padding: 3px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    /* 별점 및 배달 시간 */
+    .store-rating {
+      font-size: 12px;
+      color: #555;
+      margin-bottom: 4px;
+    }
+
+    /* 배달팁 */
+    .store-delivery {
+      font-size: 12px;
+      color: #777;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="store-container">
+
+    <!-- 첫 번째 가게 -->
+    <div class="store-item">
+
+      <div class="store-image"></div>
+
+      <div class="store-content">
+
+        <div class="store-title">
+          <span class="store-name">코딩치킨</span>
+          <span class="badge">3,000원 할인</span>
+        </div>
+
+        <div class="store-rating">
+          ★ 4.9 · 배달 25~35분
+        </div>
+
+        <div class="store-delivery">
+          배달팁 2,000원
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 두 번째 가게 -->
+    <div class="store-item">
+
+      <div class="store-image"></div>
+
+      <div class="store-content">
+
+        <div class="store-title">
+          <span class="store-name">파이썬피자</span>
+          <span class="badge">무료배달</span>
+        </div>
+
+        <div class="store-rating">
+          ★ 4.7 · 배달 30~40분
+        </div>
+
+        <div class="store-delivery">
+          배달팁 0원
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
