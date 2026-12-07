@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>장바구니</title>
+
+    <style>
+        /* ===== 1. 기본 초기화 =====
+           브라우저가 기본으로 넣는 여백(margin, padding)을 없애고,
+           box-sizing: border-box → width 안에 padding과 border까지 포함해서 계산 */
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+            background-color: #f5f6f8;   /* 연한 회색 배경 */
+            font-family: "Noto Sans KR", sans-serif;
+            color: #222;
+        }
+
+        /* ===== 2. 전체를 감싸는 큰 상자 =====
+           display: flex → 안에 있는 자식(왼쪽 상품목록, 오른쪽 주문금액)을 가로로 나란히 배치 */
+        .cart-wrap{
+            display: flex;
+            gap: 12px;                   /* 왼쪽 상자와 오른쪽 상자 사이 간격 */
+            width: 1040px;
+            margin: 40px auto;           /* 위아래 40px, 좌우 auto → 화면 가운데 정렬 */
+
+            /* ★ sticky 핵심 포인트 1 ★
+               flex의 기본값은 align-items: stretch 라서
+               오른쪽 박스가 왼쪽 박스 높이만큼 쭉 늘어나버림.
+               박스가 이미 부모만큼 길면 "움직일 공간"이 없어서 sticky가 작동 안 함!
+               그래서 flex-start로 박스를 "내용 높이만큼만" 만들어 줌 */
+            align-items: flex-start;
+        }
+
+        /* ===== 3. 왼쪽: 판매자배송 상품 목록 ===== */
+        .cart-list{
+            flex: 1;                     /* 남는 공간을 전부 차지 (오른쪽 박스를 뺀 나머지) */
+            background-color: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+        }
+
+        /* 목록 제목 "판매자배송 상품" */
+        .cart-list h2{
+            font-size: 18px;
+            padding: 20px;
+            border-bottom: 1px solid #e0e0e0;   /* 제목 아래 구분선 */
+        }
+
+        /* 상품 한 줄 (체크박스 + 이미지 + 글씨) */
+        .item{
+            display: flex;               /* 체크박스, 이미지, 글씨를 가로로 나란히 */
+            align-items: center;         /* 세로 방향 가운데 정렬 */
+            gap: 20px;
+            padding: 20px;
+            height: 240px;
+            border-bottom: 1px solid #e0e0e0;   /* 상품 사이 구분선 */
+        }
+
+        /* 마지막 상품은 아래 선 없애기 */
+        .item:last-child{
+            border-bottom: none;
+        }
+
+        /* 체크박스 크기 키우기 */
+        .item input[type="checkbox"]{
+            width: 24px;
+            height: 24px;
+            cursor: pointer;             /* 마우스 올리면 손가락 모양 */
+        }
+
+        /* 상품 이미지 */
+        .item img{
+            width: 155px;
+            height: 155px;
+            object-fit: cover;           /* 비율 유지하면서 상자를 꽉 채우기 (넘치는 부분은 잘림) */
+            background-color: #eee;      /* 이미지가 안 뜰 때 보이는 회색 배경 */
+            align-self: flex-start;      /* 이미지는 위쪽에 붙이기 */
+        }
+
+        /* 상품 이름 + 옵션 글씨 영역 */
+        .item-info{
+            align-self: flex-start;      /* 글씨도 위쪽에 붙이기 */
+            width: 390px;
+        }
+
+        .item-name{
+            font-size: 15px;
+            line-height: 1.7;            /* 줄 간격 */
+        }
+
+        .item-option{
+            font-size: 14px;
+            color: #666;                 /* 옵션은 조금 연한 글씨 */
+            margin-top: 4px;
+        }
+
+        /* ===== 4. 오른쪽: 주문 예상 금액 박스 ===== */
+        .order-box{
+            width: 330px;
+            background-color: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            padding: 20px;
+
+            /* ★ sticky 핵심 포인트 2 ★
+               position: sticky → 평소엔 제자리에 있다가,
+               스크롤해서 화면 위쪽에서 top 값(20px)만큼 떨어진 위치에 닿으면
+               그 자리에 "딱 붙어서" 따라 내려옴.
+               단, 부모(.cart-wrap) 영역이 끝나면 더 이상 따라오지 않음 */
+            position: sticky;
+            top: 20px;                   /* 화면 위에서 20px 떨어진 곳에 붙음 (top 꼭 써야 작동!) */
+        }
+
+        .order-box h3{
+            font-size: 18px;
+            margin-bottom: 16px;
+        }
+
+        /* "총 상품 가격  0원" 처럼 양쪽 끝으로 벌리는 줄 */
+        .price-row{
+            display: flex;
+            justify-content: space-between;   /* 왼쪽 글씨는 왼쪽 끝, 오른쪽 금액은 오른쪽 끝 */
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        /* 금액 숫자 굵게 */
+        .price-row b{
+            color: #222;
+        }
+
+        /* 최종 금액 줄 (위에 구분선) */
+        .total{
+            border-top: 1px solid #e0e0e0;
+            margin-top: 18px;
+            padding-top: 18px;
+            text-align: right;           /* 오른쪽 정렬 */
+            font-size: 16px;
+        }
+
+        .total b{
+            font-size: 22px;             /* 0 숫자를 크게 */
+        }
+
+        /* "상품을 선택해주세요" 버튼 */
+        .order-btn{
+            width: 100%;                 /* 박스 너비만큼 꽉 채우기 */
+            height: 48px;
+            margin-top: 14px;
+            border: none;
+            border-radius: 4px;
+            background-color: #eef0f3;
+            color: #aab0b8;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: not-allowed;         /* 선택 안 된 상태라 금지 모양 커서 */
+        }
+    </style>
+
+</head>
+<body>
+
+    <!-- 전체를 감싸는 상자 : 왼쪽(상품목록) + 오른쪽(주문금액) -->
+    <div class="cart-wrap">
+
+        <!-- ========== 왼쪽 : 상품 목록 ========== -->
+        <section class="cart-list">
+            <h2>판매자배송 상품</h2>
+
+            <!-- 상품 1 -->
+            <div class="item">
+                <input type="checkbox">
+                <!-- 이미지 주소(src)는 가진 사진 파일 이름으로 바꿔서 쓰면 됨 -->
+                <img src="https://picsum.photos/seed/pants1/155/155" alt="화이트 골프 패딩 바지">
+                <div class="item-info">
+                    <p class="item-name">그레힙 여성 골프 패딩 바지 부츠컷 허리 밴딩 기모 스판 방풍 방한 팬츠</p>
+                    <p class="item-option">옵션: M, 화이트</p>
+                </div>
+            </div>
+
+            <!-- 상품 2 -->
+            <div class="item">
+                <input type="checkbox">
+                <img src="https://picsum.photos/seed/pants2/155/155" alt="블랙 골프바지">
+                <div class="item-info">
+                    <p class="item-name">ARC 아크 여성 헤리티지 부츠컷 패딩 골프바지</p>
+                    <p class="item-option">옵션: 블랙, M</p>
+                </div>
+            </div>
+
+            <!-- 상품 3~5 : 스크롤이 생기도록 상품을 더 넣음 (sticky 확인용) -->
+            <div class="item">
+                <input type="checkbox">
+                <img src="https://picsum.photos/seed/pants3/155/155" alt="상품 이미지">
+                <div class="item-info">
+                    <p class="item-name">여성 기모 와이드 골프 팬츠 겨울용</p>
+                    <p class="item-option">옵션: 베이지, S</p>
+                </div>
+            </div>
+
+            <div class="item">
+                <input type="checkbox">
+                <img src="https://picsum.photos/seed/pants4/155/155" alt="상품 이미지">
+                <div class="item-info">
+                    <p class="item-name">여성 방풍 스트레치 골프 조거 팬츠</p>
+                    <p class="item-option">옵션: 네이비, L</p>
+                </div>
+            </div>
+
+            <div class="item">
+                <input type="checkbox">
+                <img src="https://picsum.photos/seed/pants5/155/155" alt="상품 이미지">
+                <div class="item-info">
+                    <p class="item-name">여성 패딩 일자핏 골프 바지</p>
+                    <p class="item-option">옵션: 그레이, M</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 오른쪽 : 주문 예상 금액 (sticky로 따라다님) ========== -->
+        <aside class="order-box">
+            <h3>주문 예상 금액</h3>
+
+            <div class="price-row">
+                <span>총 상품 가격</span>
+                <span><b>0</b>원</span>
+            </div>
+
+            <div class="price-row">
+                <span>총 배송비</span>
+                <span><b>+0</b>원</span>
+            </div>
+
+            <div class="total">
+                <b>0</b>원
+            </div>
+
+            <button class="order-btn">상품을 선택해주세요</button>
+        </aside>
+
+    </div>
+
+</body>
+</html>

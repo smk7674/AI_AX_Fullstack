@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+        .box{
+            border: 2px solid red;
+        }
+
+        /* 부모태그명 띄우고 선택할태그:nth-of-type(순서) */
+        .box p:nth-of-type(1){
+            color: red;
+        }
+        .box div:nth-of-type(2){
+            background-color: rosybrown;
+        }
+        /* 각 파일마다 style태그를 만들면 중복되는 css파일들이 생김.
+        전체적으로 디자인을 공유하기 위해서 css 파일을 분리한다. */
+    </style>
+</head>
+<body>
+    <h1>select 선택자</h1>
+    <!-- llm에서 nth-child가 나오면 nth-of-type로 변경 -->
+    <p>nth-of-type(번호)</p>
+    <p>같은 부모 안에서 같은 태그들끼리 세어 몇번째인지</p>
+
+    <div class="box">
+        <div>1</div>
+        <p>p태그</p>
+        <div>2</div>
+        <p>p태그</p>
+    </div>
+</body>
+</html>
