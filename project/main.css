@@ -1,0 +1,234 @@
+/* CSS변수 */
+:root {
+    /* 변수  생 */
+    --color-black: #050a13;
+    --color-white: #ffffff;
+    --color-blue: #03e8f9;
+    --color-orange: #fd6413;
+    --color-gray: #1b1e26;
+
+    /* 변수를 사용하는 방법 */
+    /* 사이트의 기본색상 */
+    --color-primary : var(--color-black);
+    --color-accent : var(--color-blue);
+    --color-primary-variant: var(--color-gray);
+}
+
+/* main.css */
+* {
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+    font-size: 16px;
+}
+
+/* ul,a ,button*/
+ul {
+    /* 점 없애기 */
+    list-style: none;
+}
+
+a {
+    /* 밑줄 없애기 */
+    text-decoration: none;
+}
+
+button {
+    border: none;
+}
+
+/* 가운데 화면으로 정리하기 위해서 만든 공통 CSS */
+.max-container{
+
+    /*  여기까지만 넓어져라! */
+    max-width: 1200px;
+    /* 가운데 자동정렬  */
+    margin: 0 auto;
+}
+
+/* 헤더부분 디자인 */
+.header {
+    width: 100%;
+
+    position: fixed;
+    top:0;
+
+    display: flex;
+    justify-content: space-between;
+
+    /* 세로정렬 */
+    align-items: center;
+
+    /*  브라우저의 기본 폰트 사이즈 기준 배수만큼  16*1 = 16px*/
+    padding: 1rem;
+
+    color: #ffffff;
+    background-color: #050a13;
+
+}
+/* 아래에 세로정렬했을 때는 적용안됨
+근데 위쪽 헤더 세로정렬 했더니 적용됨 */
+.header-nav ul {
+    display: flex;
+    /* 좌우간격 */
+    gap: 2rem;
+
+}
+.header-nav a{
+    color: #ffffff;
+
+}
+.header-logo {
+    display: flex;
+    /* 가로정렬 */
+
+    /* 세로정렬 */
+    align-items: center;
+
+    gap: 1rem;
+}
+.header-logo img{
+    width: 2.5rem;
+    height: 2.5rem;
+
+    border-radius: 100%;
+}
+
+#home{
+    height: 25rem;
+    /* background-color: lightcoral; */
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+    /* text-align: center;
+    line-height: 100px; */
+}
+
+#home a{
+    padding: 0.7rem 1rem;
+    margin-top: 1rem;
+
+    background-color: #050a13;
+    border: 1px solid #03e8f9;
+    color: #ffffff;
+
+    border-radius: 0.5rem;
+}
+
+#About{
+    height: 25rem;
+    background-color: lightgreen;
+}
+
+/* 공통: 섹션, 가운데 폭, 제목 */
+html {
+    scroll-behavior: smooth;
+}
+.section{
+    padding: 4rem 1rem;
+    text-align: center;
+    scroll-margin-top: 5rem;
+}
+.max-container{
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.title{
+    font-size: 2.5rem;
+    margin: 1rem 0;
+}
+.description{
+    max-width: 45rem;
+    margin: 0 auto;
+    font-size: 1.2rem;
+    line-height: 1.7;
+    word-break: keep-all;
+}
+
+.majors{
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 2.5rem 0;
+}
+.major{
+    flex: 1;
+    padding: 2rem 1rem;
+    border-radius: 1rem;
+    background-color: #1b1e26;
+    color: #ffffff;
+    box-shadow: 4px 8px 8px rgba(0, 0, 0, 0.38);
+}
+.major__icon{
+    display: inline-block;
+    margin: 1rem 0;
+    font-size: 4rem;
+    transition: transform 0.3s;
+}
+.major:hover .major__icon{
+    transform: rotate(-15deg) scale(1.2);
+}
+.major__title{
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+/* 반응형 */
+@media (max-width: 768px) {
+    .header { 
+        flex-direction: column;
+        align-items: center;
+    }
+    .header-nav {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    .header-logo {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        gap: 10px;
+        padding: 10px;
+    }
+    #home {
+        padding-top: 11rem;
+    }
+    .home__avatar {
+        width: 160px;
+        height: 160px;
+    }
+    .home__title {
+        font-size: 2rem;
+    }
+    .home__description {
+        font-size: 1rem;
+    }
+    .section {
+        padding: 3rem 1rem;
+        scroll-margin-top: 10rem;
+    }
+    .title {
+        font-size: 2rem;
+    }
+    .description {
+        flex-direction: column;
+        align-items: center;
+    }
+    .majors {
+        flex-direction: column;
+        align-items: center;
+    }
+    .major {
+        width: 100%;
+        max-width: 25rem;
+    }
+}

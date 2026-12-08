@@ -1,0 +1,25 @@
+/* 실습1.css */
+
+*{
+    margin: 0;
+    padding: 0;
+
+    /* 너비를 계산할때 패딩마진 다 같이 계산 */
+    box-sizing: border-box;
+}
+.input-button{
+    display: flex;
+    gap: 8px;
+}
+.icon-btn{
+    height: 40px;
+    width: 40px;
+    border: 1px solid #ccc;
+    background-color: white;
+}
+.send-btn{
+    height: 40px;
+    width: 64px;
+    border: none;
+    background-color: #fee500;
+}
