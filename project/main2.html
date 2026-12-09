@@ -1,0 +1,156 @@
+
+<!-- main.html -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+          content="에리나의 포토폴리오">
+    <!-- OG (Open Graph Data)
+     카카오톡으로 사이트 공유하거나 신문스크랩 공유
+     카톡에 공유하면 미리보기창
+    -->
+    <meta property="og:title" content="에리나 포토폴리오">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="배포후 생성된 url">
+    <meta property="og:image" content="배포후 생성된 이미지 url">
+
+    <!-- 아이콘 사이트 font Awesome (부트스트랩 아이콘 대체) -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+
+    <!-- 탭의 제목 -->
+    <title>Portfolio Eryna</title>
+
+    <!-- 디자인 파일 연결 (항상 내 디자인 파일 맨마지막!)-->
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <div class="wrap">
+        <!-- 전체 내용을 감싼다.-->
+
+        <!-- header 부분 -->
+        <header class="header">
+            <div class="header-logo">
+                <img src="https://cdn.eyesmag.com/content/uploads/posts/2024/10/23/shutterstock_2500953971-3c494ea8-0ac0-4f8d-a962-e47db09215a0.jpg" alt="프로필 사진">
+                <h1>Kitty</h1>
+            </div>
+
+            <!-- 네비게이션 (메뉴를 만들때 쓰는 시멘틱태그) 
+                 href=#아이디명
+                # 같은 페이지 안에서~ 찾아라!
+                아이디명찾아라! 
+            -->
+            <nav class="header-nav">
+                <ul>
+                    <li>
+                        <a href="#Home">Home</a>
+                    </li>
+                    <li>
+                        <a href="#About">About</a>
+                    </li>
+                    <li>
+                        <a href="#Skills">Skills</a>
+                    </li>
+                    <li>
+                        <a href="#My-work">My work</a>
+                    </li>
+                    <li>
+                        <a href="#Testimonial">Testimonial</a>
+                    </li>
+                </ul>
+
+            </nav>
+        </header>
+        <main>
+            
+            <button>테스트버튼</button>
+            <section id="home" class="max-container">
+                <img src="" alt="">
+                <h2>Hello</h2>
+                <p><span>Perfect Woman</span>Eryna</p>
+                <p>AI,AX Fullstack Engineer!!</p>
+                <a href="">contact</a>
+            </section>
+
+            <section id="About" class="max-container">
+                <h2 class="title">About me</h2>
+                <p class="desciption">
+                    카페 아르바이트를 하면서 "주문이 더 편하면 좋겠다"는 생각으로 개발을 시작했어요. <br>
+                    지금은 AI,AX 풀스택 과정에서 화면(HTML,CSS)과 데이터(Python,SQL)를 함께 배우고 있어요.
+                </p>
+                <ul class="majors">
+                    <li class="major">
+                        <span class="major__icon" aria-hidden="true">💻</span>
+                        <p class="major__title">Front-end</p>
+                        <p>HTML, CSS, 반응형 웹, 시멘틱 태그</p>
+                    </li>
+                    <li class="major">
+                        <span class="major__icon" aria-hidden="true">⚙️</span>
+                        <p class="major__title">Back-end</p>
+                        <p>Python, Streamlit, SQL, 게시판 CRUD</p>
+                    </li>
+                    <li class="major">
+                        <span class="major__icon" aria-hidden="true">🤖</span>
+                        <p class="major__title">AI,AX</p>
+                        <p>pandas 데이터 분석, AI 프롬프트, 판매량 예측</p>
+                    </li>
+                </ul>
+            </section>
+
+            <section id="Skills" class="max-container">
+
+            </section>
+            <section id="My-work" class="max-container">
+
+            </section>
+
+            </section>
+            <section id="contact" class="max-container">
+
+            </section>
+
+        </main>
+    </div>
+
+
+
+</body>
+</html>
+
+<!--
+ 기획
+  서비스에서 가장 먼저 정해야되는 것 "누가쓰나"
+  포토폴리오 기준
+   - 채용담당자가 1분안에 내가 누구인지, 무엇을 할 수있는지?
+     무엇을 보고 만들었는지?(한줄핵심)
+
+
+  MVP(최소 기능)
+   - Home : 사진,이름,한 줄소개,연락처 버튼
+   - About : 경력,교육,프로젝트(자기소개)
+   - Skills : 기술목록 + 무엇을 만들어봤다
+   - work : 프로젝트 카드 + github 링크
+   - contact :  이메일 ,깃허브 , 노션 (선택!)
+
+    클래스나 작성할때 암묵적인 규칙
+    BEM(Block Element Modifier) 상태나 종류
+    Home__logo
+    home__title
+    home__img--strong
+    product__button--large(프로덕트 안에 큰 버튼이다.)
+    product-card--sold-out
+
+    웹페이지 전체
+    - html 파일 전체!
+
+    뷰포트(viewport)
+    - 현재 보이는 화면(크기)
+    - 창문처럼 생각하면 됨
+    
+     단위 vw (viewport width)
+         vh (viewport height)
+
+-->

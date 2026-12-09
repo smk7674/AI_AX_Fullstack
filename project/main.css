@@ -11,9 +11,7 @@
     /* 사이트의 기본색상 */
     --color-primary : var(--color-black);
     --color-accent : var(--color-blue);
-    --color-primary-variant: var(--color-gray);
 }
-
 /* main.css */
 * {
     margin: 0;
@@ -96,7 +94,7 @@ button {
 }
 
 #home{
-    height: 25rem;
+    height: 100vh;
     /* background-color: lightcoral; */
 
     display: flex;
@@ -104,131 +102,97 @@ button {
 
     justify-content: center;
     align-items: center;
-    /* text-align: center;
-    line-height: 100px; */
 }
-
 #home a{
-    padding: 0.7rem 1rem;
+    padding:0.7rem 1rem;
     margin-top: 1rem;
 
     background-color: #050a13;
-    border: 1px solid #03e8f9;
+    border: 2px solid #03e8f9;
     color: #ffffff;
 
     border-radius: 0.5rem;
+
 }
 
 #About{
-    height: 25rem;
+    height: 100vh;
     background-color: lightgreen;
 }
 
-/* 공통: 섹션, 가운데 폭, 제목 */
-html {
-    scroll-behavior: smooth;
+#Skills{
+    height: 100vh;
+    background-color: royalblue;
 }
-.section{
-    padding: 4rem 1rem;
+#My-work{
+    height: 100vh;
+    background-color: black;
+    color: white;
+
     text-align: center;
-    scroll-margin-top: 5rem;
+    /* border: 2px solid red; */
 }
-.max-container{
-    max-width: 1200px;
-    margin: 0 auto;
+#My-work h2{
+    padding: 1.8rem;
+    font-size: 3rem;
 }
-.title{
-    font-size: 2.5rem;
-    margin: 1rem 0;
-}
-.description{
-    max-width: 45rem;
-    margin: 0 auto;
-    font-size: 1.2rem;
-    line-height: 1.7;
-    word-break: keep-all;
-}
-
-.majors{
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    margin: 2.5rem 0;
-}
-.major{
-    flex: 1;
-    padding: 2rem 1rem;
-    border-radius: 1rem;
-    background-color: #1b1e26;
-    color: #ffffff;
-    box-shadow: 4px 8px 8px rgba(0, 0, 0, 0.38);
-}
-.major__icon{
-    display: inline-block;
-    margin: 1rem 0;
-    font-size: 4rem;
-    transition: transform 0.3s;
-}
-.major:hover .major__icon{
-    transform: rotate(-15deg) scale(1.2);
-}
-.major__title{
-    margin-bottom: 1rem;
+#My-work h3{
     font-size: 1.5rem;
-    font-weight: bold;
+}
+#My-work ul{
+    /* border: 2px solid red; */
+    display: flex;
+    /* 가로정렬 */
+    justify-content: center;
+    /* 세로정렬 */
+    align-items: center;
+    margin: 1.5rem
 }
 
-/* 반응형 */
-@media (max-width: 768px) {
-    .header { 
-        flex-direction: column;
-        align-items: center;
-    }
-    .header-nav {
-        width: 100%;
-        display: flex;
-        justify-content: center;
-        flex-wrap: wrap;
-    }
-    .header-logo {
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        justify-content: center;
-        width: 100%;
-        gap: 10px;
-        padding: 10px;
-    }
-    #home {
-        padding-top: 11rem;
-    }
-    .home__avatar {
-        width: 160px;
-        height: 160px;
-    }
-    .home__title {
-        font-size: 2rem;
-    }
-    .home__description {
-        font-size: 1rem;
-    }
-    .section {
-        padding: 3rem 1rem;
-        scroll-margin-top: 10rem;
-    }
-    .title {
-        font-size: 2rem;
-    }
-    .description {
-        flex-direction: column;
-        align-items: center;
-    }
-    .majors {
-        flex-direction: column;
-        align-items: center;
-    }
-    .major {
-        width: 100%;
-        max-width: 25rem;
-    }
+#My-work ul li{
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0.5rem 2.5rem;
+    margin-left: 0.8rem;
+    border: 2px solid #03e8f9;
+    border-radius: 0.3rem;
+    
+}
+
+#my-work__img{
+    width: 100%;
+    display: flex;
+
+    background-color: greenyellow
+}
+
+.my-work__img img{
+    width: 15rem;
+
+    border-top-left-radius: 0.5rem;
+    border-top-right-radius: 0.5rem;
+}
+
+#My-work span{
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    right: 15px;
+    /* top: -1.5rem; */
+    width: 1rem;
+    height: 1rem;
+    background-color: #fd6413;
+    color: #ffffff;
+    border-radius: 100%;
+    cursor: pointer;
+    transition: all 0.5s ease-in;
+    opacity: 0;
+}
+
+#My-work span:hover{
+    transform: translateY(1.5rem);
+    opacity: 1;
 }

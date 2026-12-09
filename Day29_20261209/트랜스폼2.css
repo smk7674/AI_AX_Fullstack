@@ -1,0 +1,104 @@
+/* 트랜스폼2.css */
+
+
+.box{
+    position: relative;
+    left: 100px;
+
+    width: 200px;
+    height: 200px;
+
+    background-color: royalblue;
+
+    transition: all 1.5s;
+}
+
+.box:hover{
+    transform: scale(0.5);
+}
+
+.box2{
+    position: relative;
+    left: 100px;
+
+    width: 200px;
+    height: 200px;
+
+    background-color: royalblue;
+
+    transition: all 1.5s;
+}
+/* 기울이기 돌리기 (각도) */
+.box2:hover{
+    transform: rotate(360deg);
+}
+.btn{
+    position: fixed;
+    right: 1.5rem;
+    bottom: 1.5rem;
+
+    width: 4rem;
+    height: 4rem;
+    background-color: orangered;
+
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-weight: bold;
+    font-size: 3rem;
+    border-radius: 100%;
+    cursor: pointer;
+    transition: all 0.5s ease-out;
+}
+/* 마우스를 태그위에 올리면 실행해라 */
+/* .btn:hover{
+    transform: rotate(45deg) scale(1.2);
+} */
+
+/* 마우스를 누르는동안 실행유지 */
+.btn:active{
+    transform: rotate(45deg) scale(1.2);
+}
+
+/* 카드 뒤집기 디자인 
+각도에 따라서 움직임이 안보일 수 있음
+꼭 트랜지션을 달아서 천천히 움직이는걸 봐야함
++ JS 가서 배울예정*/
+.card{
+    width: 200px;
+    height: 200px;
+    background-color: royalblue;
+
+    transition: all 1s;
+}
+.card:hover{
+    transform: rotateY(180deg)
+}
+
+
+
+
+
+
+
+/* 직접예습 
+.btn{
+    width: 1rem;
+    height: 1rem;
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    background-color: orangered;
+    border-radius: 100%;
+    color: white;
+    font-size: 2rem;
+    transition: all 1s;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;;
+    
+}
+.btn:hover{
+    transform: rotate(45deg);
+} */

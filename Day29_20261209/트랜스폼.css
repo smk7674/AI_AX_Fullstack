@@ -1,0 +1,148 @@
+/* 트랜스폼.css */
+
+/* 시작하는 디자인 */
+.box{
+    width: 16rem;
+    height: 16rem;
+    background-color: royalblue;
+
+    transition: all 2s;
+}
+
+.box:hover{
+    /* 가로로 이동 */
+    /* transform: translateX(300px); */
+    /* 세로로 이동 */
+    transform: translateY(300px);
+
+}
+
+/* 시작하는 디자인 */
+.container{
+
+    width:1200px;
+    padding: 2rem;
+    margin: 2rem auto;
+
+    background-color: #ccc;
+    border-radius: 1rem;
+
+
+}
+
+.box2{
+    width: 5rem;
+    height: 2rem;
+    margin-bottom: 1rem;
+
+    /* 글씨 가운데 정렬 */
+    text-align: center;
+    background-color: black;
+    color:white;
+
+    border-radius: 5px;
+
+    transition: all 2s;
+}
+
+/* 컨테이너 박스 위에 마우스가 올라가면 
+그안에 박스2 클래스만 움직여라 */
+.container:hover .box2{
+    transform: translateX(500px);
+}
+
+
+/* 속도만 설정 클래스 추가하기 */
+.linear{
+    transition-timing-function: linear;
+}
+.ease{
+    transition-timing-function: ease;
+}
+.ease-in{
+    transition-timing-function: ease-in;
+}
+.ease-out{
+    transition-timing-function: ease-out;
+}
+
+/* 공통되는 디자인 주고싶은 경우
+클래스명,클래스명 같은디자인 적용 */
+.kakao-new-msg, .kakao-preview{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 1rem;
+    width: 300px;
+
+    /*테스트용 테두리 border: 2px solid red; */
+}
+.track{
+    display: inline-block;
+
+    width: 2.7rem;
+    height: 1.4rem;
+
+    padding: 0.1rem;
+    background-color: #ccc;
+
+    border-radius: 2rem;
+}
+/* span 단점
+ 내용만큼만 너비랑 높이를 차지한다.
+ 너비 ,높이 설정이 안된다.(inline)
+*/
+
+/* 동그라미 (알림 스위치) */
+.knob{
+    display: inline-block;
+
+    width: 1.4rem;
+    height: 1.4rem;
+
+    background-color: white;
+    cursor: pointer;
+
+    border-radius: 100%;
+}
+/* input 체크박스가 보임 
+    flex 여백! 움직일 수 있는 공간이 없어서*/
+
+.switch{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* .switch input{
+    display: none;
+} */
+
+/* 오류찾기(디버깅) 
+    1. none한 태그때매 안되는지?
+    2. 셀렉트 선택이 잘못됐는지?
+    3. 체크 될 게 없는지?
+*/
+
+/* 체크되면 
+    
+클릭을 해도 안되는 이유는 input태그를 숨겨서
+거기다 노란배경을 줘도 안보임
+
+형제 선택자
+ 같은 라인에 있는 태그들을 선택할때 + .태그
+
+형제 선택자를 이용해서 다른 태그랑 같이 디자인을 줄떄 + 바로 옆에
+중간에 다른 태그가 끼면 못찾는다
+
+ > (선택자), 공백(자손) 차이점
+*/
+
+.switch input:checked + .track{
+    background-color: #fee500;
+}
+.switch input:checked +.track .knob{
+    transform: translate(1.4rem);
+}

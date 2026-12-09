@@ -1,4 +1,3 @@
-
 <!-- main.html -->
 <!DOCTYPE html>
 <html lang="ko">
@@ -34,27 +33,31 @@
         <!-- header 부분 -->
         <header class="header">
             <div class="header-logo">
-                <img src="https://cdn.eyesmag.com/content/uploads/posts/2024/10/23/shutterstock_2500953971-3c494ea8-0ac0-4f8d-a962-e47db09215a0.jpg" alt="프로필 사진">
-                <h1>Kitty</h1>
+                <img src="이미지.jpg" alt="에리나 사진">
+                <h1>Eryna</h1>
             </div>
 
-            <!-- 네비게이션 (메뉴를 만들때 쓰는 시멘틱태그) -->
+            <!-- 네비게이션 (메뉴를 만들때 쓰는 시멘틱태그)
+                href=#아이디명
+                # 같은 페이지 안에서~ 찾아라!
+                아이디명찾아라!
+            -->
             <nav class="header-nav">
                 <ul>
                     <li>
-                        <a href="">Home</a>
+                        <a href="#home">Home</a>
                     </li>
                     <li>
-                        <a href="">About</a>
+                        <a href="#About">About</a>
                     </li>
                     <li>
-                        <a href="">Skills</a>
+                        <a href="#Skills">Skills</a>
                     </li>
                     <li>
-                        <a href="">My work</a>
+                        <a href="#My-work">My work</a>
                     </li>
                     <li>
-                        <a href="">Testimonial</a>
+                        <a href="#Testimonial">Testimonial</a>
                     </li>
                 </ul>
 
@@ -65,46 +68,46 @@
             <section id="home" class="max-container">
                 <img src="" alt="">
                 <h2>Hello</h2>
-                <p><span>Perfect Woman</span>Eryna</p>
+                <p><span>Perfect Woman</span> Eryna</p>
                 <p>AI,AX Fullstack Engineer!!</p>
                 <a href="">contact</a>
             </section>
 
             <section id="About" class="max-container">
-                <h2 class="title">About me</h2>
-                <p class="desciption">
-                    카페 아르바이트를 하면서 "주문이 더 편하면 좋겠다"는 생각으로 개발을 시작했어요.
-                    지금은 AI,AX 풀스택 과정에서 화면(HTML,CSS)과 데이터(Python,SQL)를 함꼐 배우고 있어요.
-                </p>
-                <ul class="majors">
-                    <li class="major">
-                        <span class="major__icon" aria-hidden="true">💻</span>
-                        <p class="major__title">Front-end</p>
-                        <p>HTML, CSS, 반응형 웹, 시멘틱 태그</p>
-                    </li>
-                    <li class="major">
-                        <span class="major__icon" aria-hidden="true">⚙️</span>
-                        <p class="major__title">Back-end</p>
-                        <p>Python, Streamlit, SQL, 게시판 CRUD</p>
-                    </li>
-                    <li class="major">
-                        <span class="major__icon" aria-hidden="true">🤖</span>
-                        <p class="major__title">AI,AX</p>
-                        <p>pandas 데이터 분석, AI 프롬프트, 판매량 예측</p>
-                    </li>
-                </ul>
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Iure est praesentium, reiciendis commodi error eos deserunt, sit nemo tempora esse ducimus doloremque odit neque, ipsum fugiat. Labore maxime numquam omnis.
             </section>
 
             <section id="Skills" class="max-container">
 
             </section>
             <section id="My-work" class="max-container">
+                <h2>My Work</h2>
+                <h3>Projects</h3>
 
+                <ul>
+                    <li>All<span>8</span></li>
+                    <li>Frontend <span>3</span></li>
+                    <li>Backend<span>3</span></li>
+                    <li>Ai Ax<span>2</span></li>
+                </ul>
+
+                <div class="my-work__img">
+                    <img src="images/project1.webp" alt="project1">
+                    <img src="images/project2.webp" alt="project2">
+                    <img src="images/project3.webp" alt="project3">
+                    <img src="images/project4.webp" alt="project4">
+                </div>
+
+                <div class="my-work__img">
+                    <img src="images/project5.webp" alt="project5">
+                    <img src="images/project6.webp" alt="project6">
+                    <img src="images/project7.webp" alt="project7">
+                    <img src="images/project8.webp" alt="project8">
+                </div>
             </section>
 
-            </section>
             <section id="contact" class="max-container">
-
+                <h2>연락처 화면!</h2>
             </section>
 
         </main>
@@ -120,7 +123,7 @@
   서비스에서 가장 먼저 정해야되는 것 "누가쓰나"
   포토폴리오 기준
    - 채용담당자가 1분안에 내가 누구인지, 무엇을 할 수있는지?
-     무엇을 보고 만들었는지?(한줄핵심)
+     무엇을 보고 만들었는지?
 
 
   MVP(최소 기능)
@@ -130,11 +133,27 @@
    - work : 프로젝트 카드 + github 링크
    - contact :  이메일 ,깃허브 , 노션 (선택!)
 
-    클래스나 작성할때 암묵적인 규칙
+
+    클래스나 작성할때  암묵적인 규칙!
     BEM(Block Element Modifier) 상태나 종류
     Home__logo
     home__title
     home__img--strong
-    product__button--large(프로덕트 안에 큰 버튼이다.)
+    product__button--large
     product-card--sold-out
+
+    웹페이지 전체
+      - html 파일 전체!
+
+    뷰포트(viewport)
+      - 현재 보이는 화면(크기)
+      - 창문처럼 생각하면됨!
+
+      단위 vw (viewport width)
+          vh (viewport  height)
+
+
+
+
+
 -->
